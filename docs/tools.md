@@ -8,8 +8,13 @@ found), it returns `isError: true` with `{"errors": [{"message": "…"}]}`, and 
 be shown to the person as it is.
 
 Annotations on every tool: `title`, `readOnlyHint`, `destructiveHint`, `idempotentHint` and
-`openWorldHint`. Read tools are `readOnlyHint: true`; the two that publish are `destructiveHint: true`,
-which is what makes assistants ask first.
+`openWorldHint`. Read tools are `readOnlyHint: true`.
+
+**Nothing is published without the person's OK.** `create_post` and `comment_on_post` only prepare:
+they check the text and return a preview with a one-time `confirm_token`. The assistant shows the
+person the exact words, and only after they say yes calls `confirm_publish` with the token. That's
+the one tool that publishes, and it's `destructiveHint: true`, so assistants ask before running it.
+A token works once, for 15 minutes, for the account that prepared it and that exact text.
 
 A post in any answer looks like this (fields with no value are left out):
 
@@ -105,18 +110,25 @@ Search Faxo Marketplace listings (things people sell). Scope `faxo:read`.
 
 ## create_post
 
-Publish a public text post on the person's profile. Text only: no photos, drafts or scheduling.
-Scope `faxo:write`. `destructiveHint: true`: assistants show the words and ask first.
+Prepare a public text post for the person's profile. Text only: no photos, drafts or scheduling.
+Scope `faxo:write`. It does **not** publish: it returns a preview and a `confirm_token`.
 
 | Input | Type | |
 |---|---|---|
 | `content` | string, up to 500 characters | required: the post exactly as it should appear |
 
-Returns the new post.
+```json
+{ "status": "needs_confirmation", "confirm_token": "…",
+  "preview": { "kind": "post", "text": "Woke up above the clouds.", "visibility": "public, on your Faxo profile" },
+  "next_step": "…" }
+```
+
+If the person wants changes, call `create_post` again with the new text.
 
 ## comment_on_post
 
-Comment on a Faxo post as the signed-in person. Scope `faxo:write`. `destructiveHint: true`.
+Prepare a comment on a Faxo post as the signed-in person. Scope `faxo:write`. It does **not**
+publish: it returns a preview and a `confirm_token`.
 
 | Input | Type | |
 |---|---|---|
@@ -124,8 +136,31 @@ Comment on a Faxo post as the signed-in person. Scope `faxo:write`. `destructive
 | `text` | string, up to 1,000 characters | required: the comment exactly as it should appear |
 
 ```json
-{ "id": "4480210", "post_id": "4469423", "post_url": "https://faxo.com/…", "comment": "Congrats!" }
+{ "status": "needs_confirmation", "confirm_token": "…",
+  "preview": { "kind": "comment", "text": "Congrats!", "on_post": "4469423", "post_url": "https://faxo.com/…", "post_text": "…" },
+  "next_step": "…" }
 ```
+
+## confirm_publish
+
+Publish a post or comment that `create_post` or `comment_on_post` prepared. Call it only after the
+person has seen the exact text and said yes. Scope `faxo:write`. `destructiveHint: true`.
+
+| Input | Type | |
+|---|---|---|
+| `confirm_token` | string | required: the `confirm_token` from the preview |
+
+```json
+{ "status": "published", "post": { /* the new post */ } }
+```
+
+or, for a comment:
+
+```json
+{ "status": "published", "comment": { "id": "4480210", "post_id": "4469423", "post_url": "https://faxo.com/…", "comment": "Congrats!" } }
+```
+
+An expired or already-used token is refused; prepare the post or comment again.
 
 ---
 

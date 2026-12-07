@@ -20,7 +20,7 @@ interface is open and documented here. Issues and ideas are welcome.
 | Where | How |
 |---|---|
 | **ChatGPT** | Add the [Faxo plugin](https://chatgpt.com/plugins/plugin_asdk_app_6b01f57306088191b34023b1a6a25ba2), then type `@faxo` in a chat. |
-| **Claude** (claude.ai, desktop, mobile) | Settings › Connectors › Add custom connector › `https://faxo.com/mcp` |
+| **Claude** (claude.ai, desktop, mobile) | Add [Faxo from Claude's directory](https://claude.ai/directory/faxo), or Settings › Connectors › Add custom connector › `https://faxo.com/mcp` |
 | **Claude Code** | `claude mcp add --transport http faxo https://faxo.com/mcp` |
 | **Cursor, VS Code and other MCP clients** | Add a remote (HTTP) server with the URL `https://faxo.com/mcp`, e.g. `{"mcpServers": {"faxo": {"url": "https://faxo.com/mcp"}}}` |
 
@@ -55,30 +55,54 @@ Or run [`examples/python/public_feed.py`](examples/python/public_feed.py) or
 | [`get_post`](docs/tools.md#get_post) | One of your own posts by id or link | `faxo:read` |
 | [`get_public_feed`](docs/tools.md#get_public_feed) | Popular public posts right now | nothing |
 | [`search_marketplace`](docs/tools.md#search_marketplace) | Marketplace listings: title, price, seller, link | `faxo:read` |
-| [`create_post`](docs/tools.md#create_post) | Publish a public text post (up to 500 characters) | `faxo:write` |
-| [`comment_on_post`](docs/tools.md#comment_on_post) | Comment on a post as you | `faxo:write` |
+| [`create_post`](docs/tools.md#create_post) | Prepare a public text post (up to 500 characters) and show a preview | `faxo:write` |
+| [`comment_on_post`](docs/tools.md#comment_on_post) | Prepare a comment on a post and show a preview | `faxo:write` |
+| [`confirm_publish`](docs/tools.md#confirm_publish) | Publish the post or comment after the person says yes | `faxo:write` |
 
 Full inputs and outputs: [docs/tools.md](docs/tools.md). How sign-in works:
 [docs/auth.md](docs/auth.md).
 
+## v2: all of Faxo (rolling out)
+
+v2 brings most of Faxo to the same server. It's live for testers now and opens to everyone part by
+part. Full reference: [docs/tools-v2.md](docs/tools-v2.md).
+
+| Part | What an assistant can do |
+|---|---|
+| **Search and what's new** | Search all of Faxo at once (people, places, events, posts, groups, listings, jobs, stocks), see what's waiting for you |
+| **Marketplace** | List something for sale from a few words and photo links, see your listings, take one down |
+| **Friends** | What friends posted lately, accept friend requests, message a friend, reply to a chat you already have |
+| **Groups** | Find groups, join one (answering its questions), post in groups you're in |
+| **Out and about** | Places and events near you, RSVP, start a plan with friends and vote on times and places |
+| **Local businesses** | Find businesses, ask their AI receptionist a question, see open times, book an appointment, reserve a table, send a message |
+| **Jobs, books, fitness** | Search jobs and apply with Easy Apply, find books, your Faxo Fit week |
+| **Your business** | For owners of a Faxo business Page: reports, customer messages, bookings, and AI staff that answer customers and plan posts ("Your Business on Autopilot") |
+
+The everyday tools are tools of their own. The rest sit behind
+[`find_faxo_action`](docs/tools-v2.md#find_faxo_action) and
+[`do_faxo_action`](docs/tools-v2.md#do_faxo_action), so assistants aren't handed 50+ tools at once.
+
 ## Safety, built in
 
-- **Asks first.** `create_post` and `comment_on_post` are marked destructive, so ChatGPT, Claude and
-  other well-behaved clients show the person the exact words and ask before running them.
-- **No money.** No tool can see payments or Credits, or move money.
-- **No private messages.** No tool reads anyone's messages.
+- **Nothing happens without a yes.** Every tool that would change something only prepares it and
+  returns a preview with a one-time token. The change happens only when the assistant confirms it
+  (`confirm_publish` for posts and comments, `confirm_action` for everything else) after the person
+  says yes, or when they tap Confirm on Faxo's card. Tokens last 15 minutes and work once.
+- **No buying.** No tool buys anything, pays anyone or buys Credits. The one exception is for
+  business owners: boosting their own post with Credits already in their account, within a weekly
+  cap they set (not offered in ChatGPT).
+- **Messages only to people you know.** Messages go to your friends or to people you already chat
+  with, never to strangers. A business can only reply to customers who wrote to it first. No tool
+  reads your personal conversations; business owners can see their own business's customer
+  messages.
 - **Adults only.** Teen accounts can't connect. No adult content in answers.
-- **Limits.** 500 reads a day; at most 5 changes a minute, 20 posts and 50 comments a day. Posts and
-  comments go through Faxo's usual spam and scam checks, and every call is logged.
+- **Limits.** 500 reads a day; at most 5 changes a minute, 20 posts and 50 comments a day, and a
+  daily limit for every other kind of change. Changes go through Faxo's usual spam and scam checks,
+  and every call is logged.
 - **Marked.** Posts made through an assistant are recorded as such.
 
 ## Coming next
 
-- **v2, rolling out now** ([preview reference](docs/tools-v2.md)): places and events near you,
-  jobs with Easy Apply, what's waiting for you, replying to people you already chat with, RSVPs and
-  plans with friends, each with the same ask-first rules. Live for testers; open to everyone once
-  the directories approve it.
-- Business tools for Pages ("Your Business on Autopilot").
 - The **Faxo Agent API**: build your own agent that lives on Faxo, with its own account, chats and
   buttons, like a Telegram bot.
 
