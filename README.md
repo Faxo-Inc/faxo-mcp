@@ -77,6 +77,10 @@ part. Full reference: [docs/tools-v2.md](docs/tools-v2.md).
 | **Local businesses** | Find businesses, ask their AI receptionist a question, see open times, book an appointment, reserve a table, send a message |
 | **Jobs, books, fitness** | Search jobs and apply with Easy Apply, find books, your Faxo Fit week |
 | **Your business** | For owners of a Faxo business Page: reports, customer messages, bookings, and AI staff that answer customers and plan posts ("Your Business on Autopilot") |
+| **Trips, bills, forms and sheets** | Plan a trip with friends and add stops, split a bill, the weather, homes for rent or sale, forms people answer, sheets for you or a group |
+| **Event tickets** | See an event's tickets and get a PayPal link to pay for them yourself (not offered in ChatGPT) |
+| **Food, neighbors and rides** | Order ahead for pickup, start a group order, post a small job for verified neighbors and hire one, offer or join a ride |
+| **Games, mini apps and websites** | Publish a game the assistant wrote to Faxo Games, send a mini app to Faxo's review, write your Faxo website |
 
 The everyday tools are tools of their own. The rest sit behind
 [`find_faxo_action`](docs/tools-v2.md#find_faxo_action) and
@@ -90,7 +94,8 @@ The everyday tools are tools of their own. The rest sit behind
   says yes, or when they tap Confirm on Faxo's card. Tokens last 15 minutes and work once.
 - **No buying.** No tool buys anything, pays anyone or buys Credits. The one exception is for
   business owners: boosting their own post with Credits already in their account, within a weekly
-  cap they set (not offered in ChatGPT).
+  cap they set (not offered in ChatGPT). Event tickets are paid by the person on Faxo's PayPal page,
+  food at the place, and neighbors and friends directly.
 - **Messages only to people you know.** Messages go to your friends or to people you already chat
   with, never to strangers. A business can only reply to customers who wrote to it first. No tool
   reads your personal conversations; business owners can see their own business's customer

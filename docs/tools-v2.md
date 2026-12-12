@@ -404,6 +404,344 @@ Send a message to someone the person already has a chat with on Faxo (by name, e
 
 ---
 
+## More of Faxo (rolling out)
+
+These 35 actions are live for testers and open to everyone area by area: trips, split bills,
+weather, homes, forms and sheets; event tickets; food orders, neighbor tasks and rides; and games,
+mini apps and websites the person's assistant writes. Each change prepares a preview and happens
+only through `confirm_action`, like every v2 change. No tool pays for anything: a ticket is paid by
+the person on Faxo's PayPal page, food at the place, and neighbors and friends directly.
+
+## Weather and homes
+
+### get_weather
+
+The weather in a city now and for the next 9 days, with official weather warnings in the US. Read only.
+
+| Input | Type | |
+|---|---|---|
+| `city` | string | A city, like "Lisbon" or "Austin, TX". Leave out for their own city |
+
+### find_homes
+
+Homes listed on Faxo near the center of a city: apartments and houses to rent, rooms, sublets and homes for sale, with price, beds, baths and link. Read only.
+
+| Input | Type | |
+|---|---|---|
+| `city` | string | A city, like "Lisbon" or "Austin, TX". Leave out for their own city |
+| `kind` | string | one of `rent`, `room`, `sublet`, `sale`: Leave out for every kind |
+| `min_price` | integer | US dollars, a month for rentals |
+| `max_price` | integer |  |
+
+## Trips
+
+### my_trips
+
+The trips the signed-in person is on in Faxo Trips: name, city, dates and link. Read only.
+
+### get_trip
+
+One of their trips: who’s going and every stop, by day and part of the day, with votes. Read only.
+
+| Input | Type | |
+|---|---|---|
+| `trip_id` | string | required: The trip’s id (from my_trips) or its link |
+
+### trip_ideas
+
+Ideas for one of their trips: the city’s best places, and events there on the trip’s dates. Read only.
+
+| Input | Type | |
+|---|---|---|
+| `trip_id` | string | required: The trip’s id (from my_trips) or its link |
+
+### create_trip (prepares)
+
+Start a trip in Faxo Trips: a name, a city and dates (up to 14 days). It gets a link friends join with, and its own chat.
+
+| Input | Type | |
+|---|---|---|
+| `title` | string, up to 80 characters | required |
+| `city` | string | required: Where, like "Lisbon" or "Austin, TX" |
+| `start_date` | string | required: The first day, YYYY-MM-DD |
+| `end_date` | string | required: The last day, YYYY-MM-DD |
+
+### add_trip_stops (prepares)
+
+Add up to 20 stops at once to one of their trips: places, events or notes, each on a day and a part of the day. Everyone on the trip sees them.
+
+| Input | Type | |
+|---|---|---|
+| `trip_id` | string | required: The trip’s id (from my_trips) or its link |
+| `stops` | list of objects (`day`, `part_of_day`, `place_id`, `event_id`, `what`, `note`), up to 20 | required |
+
+## Split bills
+
+### my_bills
+
+The bills the signed-in person is splitting with friends on Faxo: what they owe, who owes them and who has paid back. Read only.
+
+### split_bill (prepares)
+
+Split a bill the signed-in person paid, evenly or by what each friend had, and get a link to send them. Faxo moves no money: friends pay the person back directly.
+
+| Input | Type | |
+|---|---|---|
+| `title` | string, up to 100 characters | required: What it was for ("Dinner at Joe’s") |
+| `total` | integer | required: The whole bill in US dollars, with tax and tip |
+| `ways` | integer, 2–30 | To split it evenly: how many people, counting the person |
+| `items` | list of objects (`name`, `price`), up to 60 | To split it by item instead: each line, for friends to pick what they had |
+
+## Forms
+
+### my_forms
+
+The forms the signed-in person made on Faxo, or a business they own made: how many answers each has, and its link. Read only.
+
+| Input | Type | |
+|---|---|---|
+| `business_id` | string | A business the person owns on Faxo (from list_my_businesses). Leave out for their own |
+
+### get_form_answers
+
+What people answered on one of their forms, newest first, with a count for each choice. Read only.
+
+| Input | Type | |
+|---|---|---|
+| `form_id` | string | required: The form’s id (from my_forms) |
+| `cursor` | string | next_cursor from the last page, for older answers |
+
+### create_form (prepares)
+
+Make a form on Faxo (a sign-up, RSVP, survey, order or application) for the signed-in person or a business they own. Anyone with its link can answer, with or without a Faxo account. It can’t ask for passwords, codes, card or bank numbers, or ID numbers.
+
+| Input | Type | |
+|---|---|---|
+| `business_id` | string | A business the person owns on Faxo (from list_my_businesses). Leave out for their own |
+| `title` | string, up to 150 characters | required |
+| `intro` | string, up to 3,000 characters | Shown above the questions |
+| `questions` | list of objects (`question`, `kind`, `options`, `required`), up to 40 | required |
+
+## Sheets
+
+### my_sheets
+
+The signed-in person’s own sheets on Faxo, or a group’s they’re in: title, rows and link. Read only.
+
+| Input | Type | |
+|---|---|---|
+| `group_id` | string | A group’s sheets (id from find_groups). Leave out for their own |
+
+### read_sheet
+
+One of their sheets, or a group’s: its columns and the first 200 rows. Read only.
+
+| Input | Type | |
+|---|---|---|
+| `sheet_id` | string | required: The sheet’s id (from my_sheets) or its link |
+
+### create_sheet (prepares)
+
+Make an empty sheet on Faxo with the columns they want: only theirs, or shared with everyone in a group they’re in.
+
+| Input | Type | |
+|---|---|---|
+| `title` | string, up to 150 characters | required |
+| `group_id` | string | To share it with a group (id from find_groups). Leave out to keep it theirs |
+| `columns` | list of objects (`name`, `type`, `options`, `formula`), up to 60 | required |
+
+### add_sheet_rows (prepares)
+
+Add up to 50 rows at once to one of their sheets, or a group’s.
+
+| Input | Type | |
+|---|---|---|
+| `sheet_id` | string | required: The sheet’s id (from my_sheets) or its link |
+| `rows` | list of objects, up to 50 | required: Each row by column name: {"Item": "Tent", "Price": 120, "Bought": true}. Dates are YYYY-MM-DD |
+
+## Event tickets
+
+### get_event_tickets
+
+The tickets on sale for a Faxo event: each kind’s price, Faxo’s fee, the total and how many are left. Read only.
+
+| Input | Type | |
+|---|---|---|
+| `event_id` | string | required: The event’s id (from find_events) or its link |
+
+### my_tickets
+
+The event tickets the signed-in person bought on Faxo: the event, when, where, whether it’s still good, and the ticket to show at the door. Read only.
+
+### buy_ticket (prepares)
+
+Start buying tickets to a Faxo event. The preview has the exact total. Once the person says yes it gives them a PayPal link, where they pay themselves; nothing is charged before that. Not offered in ChatGPT.
+
+| Input | Type | |
+|---|---|---|
+| `event_id` | string | required: The event’s id (from find_events) or its link |
+| `ticket_type_id` | string | required: From get_event_tickets |
+| `quantity` | integer, 1–10 | required |
+
+## Food
+
+### get_menu
+
+A Faxo business’s menu for ordering ahead: each item’s id, price and whether it’s sold out, and whether it’s taking orders now. Read only.
+
+| Input | Type | |
+|---|---|---|
+| `business_id` | string | required: The business’s id (from find_businesses) |
+
+### my_orders
+
+The signed-in person’s food orders on Faxo, newest first: where, what, the total, and whether it’s accepted, ready or picked up. Read only.
+
+### order_food (prepares)
+
+Order ahead for pickup from a Faxo business that takes orders, from the items on its menu. The preview has the exact total. They pay the place at pickup; nothing is charged by ordering.
+
+| Input | Type | |
+|---|---|---|
+| `business_id` | string | required: The business’s id (from find_businesses) |
+| `items` | list of objects (`item_id`, `quantity`), up to 30 | required: What they want, each item once |
+| `note` | string, up to 300 characters | For the place, like "no onions" |
+
+### start_group_order (prepares)
+
+Start a group order at a Faxo business that takes orders: a link friends open to add their own food, sent to the place as one pickup order.
+
+| Input | Type | |
+|---|---|---|
+| `business_id` | string | required: The business’s id (from find_businesses) |
+
+### cancel_order (prepares)
+
+Cancel one of the signed-in person’s food orders, while the place hasn’t started on it.
+
+| Input | Type | |
+|---|---|---|
+| `order_id` | string | required: The order’s id (from my_orders) |
+
+## Neighbor tasks
+
+### my_tasks
+
+The jobs the signed-in person posted on Faxo Tasks, with the offers neighbors made on open ones (price, note, tasks done, stars). Read only.
+
+### post_task (prepares)
+
+Post a small job on Faxo Tasks (moving help, mounting a TV, dog walking...) for verified neighbors nearby to make offers on. Neighbors see the area, never the address; only the one they hire gets it.
+
+| Input | Type | |
+|---|---|---|
+| `title` | string, up to 100 characters | required: What needs doing, in a few words |
+| `kind` | string | required, one of `moving_help`, `handyman`, `furniture_assembly`, `cleaning`, `yard_work`, `pet_care`, `errands`, `tech_help`, `tutoring`, `other` |
+| `details` | string, up to 1,000 characters | More about it, in their words. No phone numbers |
+| `budget` | integer, 1–5,000 | What they’d pay, in dollars. Leave out to let neighbors name a price |
+| `when` | string | one of `asap`, `this_week`, `flexible` |
+| `address` | string, up to 200 characters | required: Where it is: street address and city |
+
+### hire_tasker (prepares)
+
+Hire the neighbor who made one of the offers on their task. The neighbor gets the address and a Faxo chat opens between them. They pay the neighbor directly when it’s done.
+
+| Input | Type | |
+|---|---|---|
+| `task_id` | string | required: The task’s id (from my_tasks) |
+| `offer_id` | string | required: From my_tasks |
+
+## Rides
+
+### get_ride
+
+A carpool on Faxo Rides: where to, when, the driver, seats left and who’s coming (with pickups, for the driver). Read only.
+
+| Input | Type | |
+|---|---|---|
+| `ride_id` | string | required: The ride’s id or its link (faxo.com/ride/...) |
+
+### offer_ride (prepares)
+
+Offer friends a ride: a ride card goes into a chat with one friend or into a group they’re in, and friends save seats from it. For Verified Humans.
+
+| Input | Type | |
+|---|---|---|
+| `to` | string, up to 120 characters | required: Where they’re driving, like "Zilker Park" or an address |
+| `leave_at` | string | required: When they leave, with its UTC offset, like 2026-12-12T19:30:00-06:00 |
+| `seats` | integer, 1–7 | required |
+| `note` | string, up to 200 characters |  |
+| `friend_name` | string | A friend to offer it to, by name. Or group_id |
+| `group_id` | string | A group to offer it to (from find_groups). Or friend_name |
+
+### join_ride (prepares)
+
+Save a seat in a friend’s ride (from its link), with where to pick them up. Only the driver sees the pickup.
+
+| Input | Type | |
+|---|---|---|
+| `ride_id` | string | required: The ride’s id or its link (faxo.com/ride/...) |
+| `pickup` | string, up to 200 characters | Where to pick them up: an address or a place |
+
+## Games, mini apps and websites
+
+### my_creations
+
+The games the signed-in person published on Faxo through an AI assistant, and all their mini apps with where each is in Faxo’s review. Read only.
+
+### publish_game (prepares)
+
+Publish a game you wrote for the person to Faxo Games, under their name, where anyone can play and share it. Write it as one HTML page that plays with touch and with a keyboard; it can call window.faxo.score(n) to keep a player’s best score. Faxo makes its poster. Free.
+
+| Input | Type | |
+|---|---|---|
+| `title` | string, up to 60 characters | required: The game’s name. Original, not an existing game’s |
+| `about` | string, up to 500 characters | What the game is, in a sentence or two |
+| `how_to_play` | string, up to 255 characters | required |
+| `genres` | list of string, up to 5 | required: 1 to 5 of Faxo’s game genres, such as `arcade`, `puzzle` or `racing` (the tool’s input lists them all) |
+| `poster_color` | string | one of `sunset`, `ocean`, `forest`, `night`, `candy`, `gold` |
+| `html` | string, up to 750,000 characters | required: The whole page: one self-contained HTML file with its own CSS and JavaScript (no files from other sites), made to work on a phone |
+
+### publish_mini_app (prepares)
+
+Send a mini app you wrote for the person (a punch card, an order form, a quiz, a tool) to Faxo Mini Apps. Faxo reviews it before anyone else can open it. It can use window.faxo (me(), share(), store) and must not ask for passwords or card numbers. Free.
+
+| Input | Type | |
+|---|---|---|
+| `name` | string, up to 40 characters | required: Its name, without "Faxo" |
+| `tagline` | string, up to 120 characters |  |
+| `kind` | string | required: a Faxo Mini Apps kind, such as `food_and_ordering`, `loyalty_and_rewards`, `games_and_quizzes` or `tools` (the tool’s input lists them all) |
+| `business_id` | string | One of their businesses, to show it on its page (from list_my_businesses). Optional |
+| `html` | string, up to 750,000 characters | required: The whole page: one self-contained HTML file with its own CSS and JavaScript (no files from other sites), made to work on a phone |
+
+### my_site
+
+The person’s Faxo Site (or one of their businesses’ or groups’): its address, whether it’s published, and everything on it, with the themes and sections a site can have. Read only.
+
+| Input | Type | |
+|---|---|---|
+| `business_id` | string | One of their businesses (from list_my_businesses), for its site. Leave out for their own |
+| `group_id` | string | A group they own or run (from find_groups), for its site. Leave out for their own |
+
+### publish_site (prepares)
+
+Make or change the person’s website on Faxo (Faxo Sites), or one of their businesses’ or groups’, at faxo.com/s/<their Faxo name>. You write the words; Faxo lays out the page in the theme chosen and fills the articles, shop, subscribe and join sections from what they have on Faxo. Only the parts you give change. Free.
+
+| Input | Type | |
+|---|---|---|
+| `business_id` | string | One of their businesses (from list_my_businesses), for its site. Leave out for their own |
+| `group_id` | string | A group they own or run (from find_groups), for its site. Leave out for their own |
+| `title` | string, up to 120 characters | The site’s name (usually theirs) |
+| `tagline` | string, up to 200 characters | One short line under the name |
+| `about` | string, up to 5,000 characters | The About section, in their voice, from what they told you. Plain text; a blank line starts a new paragraph. No HTML or Markdown |
+| `theme` | string | one of `minimal`, `bold`, `serif`, `warm`, `night` |
+| `accent` | string | The accent color, like #0A84FF |
+| `sections` | list of string | one of `about`, `links`, `articles`, `shop`, `subscribe`, `join`, `contact`: The sections to show, in order |
+| `links` | list of objects (`title`, `url`), up to 20 |  |
+| `publish` | boolean | true (the default) to make it public; false to keep it a draft |
+
+---
+
 ## Daily limits
 
 On top of v1's limits (500 reads a day, 5 changes a minute), each kind of change has its own daily
@@ -427,5 +765,13 @@ limit per person:
 | Business replies to customers | 60 |
 | Business booking changes | 30 |
 | Boosts | 5 |
+| Trips started / trip stop changes | 5 / 20 |
+| Bills split | 10 |
+| Forms / sheets / sheet row changes | 5 / 10 / 30 |
+| Ticket orders | 5 |
+| Food orders / group orders / cancellations | 5 / 5 / 10 |
+| Tasks posted / neighbors hired | 5 / 10 |
+| Rides offered / seats saved | 5 / 10 |
+| Games / mini apps / site changes | 5 / 3 / 10 |
 
 Changes also pass Faxo's usual spam and scam checks, and every call is logged.
