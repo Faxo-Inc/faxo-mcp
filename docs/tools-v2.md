@@ -269,6 +269,7 @@ Only for the owner of a Faxo business Page, and only for their own Pages. `busin
 | `cancel_booking` (prepares) | Cancels a customer's booking; Faxo messages them a link to book another time |
 | `boost_post` (prepares) | Boosts a business post for 1, 3 or 7 days with Credits **already in the account** (100 Credits = $1), within the weekly cap. Never buys Credits. Not offered in ChatGPT |
 | `stop_boost` (prepares) | Stops a boost; unused Credits go back. Not offered in ChatGPT |
+| `run_lead_ad` (prepares, rolling out) | Runs a business post as a Lead Ad: its button opens a "Get in Touch" form filled in from each person's Faxo profile, which they choose to send. `credits` 1,000, 2,500 or 5,000, `days` 7, 14 or 30, an optional `question`. 500 Credits ($5) a lead from Credits **already in the account**, within the weekly cap; unused Credits come back. Never buys Credits. Not offered in ChatGPT |
 
 ---
 
@@ -406,7 +407,7 @@ Send a message to someone the person already has a chat with on Faxo (by name, e
 
 ## More of Faxo (rolling out)
 
-These 35 actions are live for testers and open to everyone area by area: trips, split bills,
+These 35 actions (and `run_lead_ad`, in the business table above) are live for testers and open to everyone area by area: trips, split bills,
 weather, homes, forms and sheets; event tickets; food orders, neighbor tasks and rides; and games,
 mini apps and websites the person's assistant writes. Each change prepares a preview and happens
 only through `confirm_action`, like every v2 change. No tool pays for anything: a ticket is paid by
