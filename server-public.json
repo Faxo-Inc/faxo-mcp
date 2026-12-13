@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Faxo-Inc/faxo-public",
+  "title": "Faxo Local (no sign-in)",
+  "description": "Local places, businesses, events, Marketplace and jobs from Faxo. No account or key needed.",
+  "repository": {
+    "url": "https://github.com/Faxo-Inc/faxo-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/Faxo-Inc/faxo-mcp#no-sign-in-server",
+  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "https://faxo.com/faxo-192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://faxo.com/mcp/public"
+    }
+  ]
+}

@@ -1,11 +1,20 @@
-# Publishes server.json to the official MCP Registry (registry.modelcontextprotocol.io) as io.github.Faxo-Inc/faxo.
-# GitHub's OIDC proves the Faxo-Inc org, so there are no secrets. Run it from the Actions tab (Run workflow), or push
-# a tag like v1.1.0. Bump "version" in server.json for each new publish. The person who runs it must be an Owner
-# of the Faxo-Inc org.
+# Publishes to the official MCP Registry (registry.modelcontextprotocol.io): server.json is io.github.Faxo-Inc/faxo
+# (the signed-in connector), server-public.json is io.github.Faxo-Inc/faxo-public (no sign-in). GitHub's OIDC proves
+# the Faxo-Inc org, so there are no secrets. Run it from the Actions tab (Run workflow, pick the file), or push a tag
+# like v1.1.0 (server.json). Bump "version" in the file for each new publish. The person who runs it must be an
+# Owner of the Faxo-Inc org.
 name: Publish to MCP Registry
 
 on:
   workflow_dispatch:
+    inputs:
+      file:
+        description: Which server to publish
+        type: choice
+        options:
+          - server.json
+          - server-public.json
+        default: server.json
   push:
     tags: ["v*"]
 
@@ -47,4 +56,4 @@ jobs:
         run: ./mcp-publisher login github-oidc
 
       - name: Publish server to MCP Registry
-        run: ./mcp-publisher publish
+        run: ./mcp-publisher publish "${{ inputs.file || 'server.json' }}"

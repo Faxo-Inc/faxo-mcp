@@ -65,6 +65,36 @@ curl -s https://faxo.com/mcp \
 Or run [`examples/python/public_feed.py`](examples/python/public_feed.py) or
 [`examples/node/public-feed.mjs`](examples/node/public-feed.mjs) (no packages needed).
 
+## No-sign-in server
+
+For agents that just need to look things up, a second server needs no account, no key and no OAuth:
+
+```
+https://faxo.com/mcp/public
+```
+
+| Tool | What it does |
+|---|---|
+| `find_businesses` | Local businesses on Faxo in a city, with what each can do (answer questions, book, reserve, sell) |
+| `get_business` | One business: what it is, where, services and prices, what it sells |
+| `get_open_times` | Free appointment or table times at a business on a day |
+| `find_places` | Restaurants, cafes, bars, shops and more in a city: address, hours, phone, website |
+| `find_events` | Public events in a city in the next two weeks |
+| `search_marketplace` | Things for sale on Faxo Marketplace near a city |
+| `search_jobs` | Jobs posted in the last two weeks, by title or skill, in a city or remote |
+| `get_public_feed` | Popular public posts on Faxo right now |
+
+Every tool only reads, and every search names a city ("Austin, TX", "London, UK"). Limits are per
+address: 30 calls a minute, 600 a day. To book, reserve, message a business, buy or post for a person,
+connect the full server at `https://faxo.com/mcp` above.
+
+```sh
+curl -s https://faxo.com/mcp/public \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"find_places","arguments":{"query":"tacos","city":"Austin, TX"}}}'
+```
+
 ## Tools
 
 | Tool | What it does | Needs |
