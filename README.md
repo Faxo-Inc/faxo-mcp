@@ -15,6 +15,26 @@ assistants ask the person before anything is posted.
 We think the people who use Faxo should be able to bring the assistant of their choice, so the
 interface is open and documented here. Issues and ideas are welcome.
 
+## New: promote an app (rolling out)
+
+Making an app is hard; getting it in front of people is harder. Give Faxo an App Store or Google Play
+link and a budget, and Faxo builds the ad from the store listing (icon, screenshots, rating, a line
+about it, a **Get** button) and shows it to people on Faxo with the right phone: iPhone apps only to
+iPhone owners, Android apps only to Android owners. Most apps go live at once.
+
+> *"Promote my app on Faxo: https://apps.apple.com/app/id123456789, $50 for a week."*
+
+| Tool | What it does |
+|---|---|
+| `promote_app` | Shows the ad, the audience and the price; starts it after the person confirms. Inputs: `app_url`, `credits` (1,000 to 1,000,000; 100 Credits = $1), `days` (3, 7, 14 or 30), optional `countries`, `business_id` |
+| `app_promo_results` | People reached and taps on Get for each promotion |
+
+Results aren't guaranteed: Faxo reports people reached and taps on Get, never installs. Unused Credits
+come back when it ends, and the agent's developer earns
+[Agent Commission](https://faxo.com/agents) on it. Not offered in ChatGPT. Agents with their own
+Faxo account can call `promoteApp` on the Agent API. People without an assistant can do it at
+[faxo.com/promote](https://faxo.com/promote).
+
 ## Connect in a minute
 
 | Where | How |
