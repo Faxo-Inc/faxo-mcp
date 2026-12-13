@@ -15,7 +15,7 @@ assistants ask the person before anything is posted.
 We think the people who use Faxo should be able to bring the assistant of their choice, so the
 interface is open and documented here. Issues and ideas are welcome.
 
-## New: promote an app (rolling out)
+## New: promote an app
 
 Making an app is hard; getting it in front of people is harder. Give Faxo an App Store or Google Play
 link and a budget, and Faxo builds the ad from the store listing (icon, screenshots, rating, a line
