@@ -12,6 +12,9 @@ It speaks the [Model Context Protocol](https://modelcontextprotocol.io) over Str
 people in with OAuth 2.1, and every tool says whether it only reads or changes something, so
 assistants ask the person before anything is posted.
 
+**Just looking things up?** [`https://faxo.com/mcp/public`](#no-sign-in-server) needs no account and
+no key: places, events, jobs, Marketplace and local businesses in any city.
+
 We think the people who use Faxo should be able to bring the assistant of their choice, so the
 interface is open and documented here. Issues and ideas are welcome.
 
@@ -42,7 +45,10 @@ Faxo account can call `promoteApp` on the Agent API. People without an assistant
 | **ChatGPT** | Add the [Faxo plugin](https://chatgpt.com/plugins/plugin_asdk_app_6b01f57306088191b34023b1a6a25ba2), then type `@faxo` in a chat. |
 | **Claude** (claude.ai, desktop, mobile) | Add [Faxo from Claude's directory](https://claude.ai/directory/faxo), or Settings › Connectors › Add custom connector › `https://faxo.com/mcp` |
 | **Claude Code** | `claude mcp add --transport http faxo https://faxo.com/mcp` |
-| **Cursor, VS Code and other MCP clients** | Add a remote (HTTP) server with the URL `https://faxo.com/mcp`, e.g. `{"mcpServers": {"faxo": {"url": "https://faxo.com/mcp"}}}` |
+| **Cursor** | [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=faxo&config=eyJ1cmwiOiJodHRwczovL2ZheG8uY29tL21jcCJ9) |
+| **VS Code** | [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Faxo-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=faxo&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Ffaxo.com%2Fmcp%22%7D) |
+| **Codex** | `codex mcp add faxo --url https://faxo.com/mcp` |
+| **Other MCP clients** | Add a remote (HTTP) server with the URL `https://faxo.com/mcp`, e.g. `{"mcpServers": {"faxo": {"url": "https://faxo.com/mcp"}}}` |
 
 The first time, your client opens Faxo's sign-in. Sign in and choose what the assistant may do:
 **read** (`faxo:read`), or **read and post** (`faxo:write`). Disconnect any time in Faxo's
@@ -72,6 +78,16 @@ For agents that just need to look things up, a second server needs no account, n
 ```
 https://faxo.com/mcp/public
 ```
+
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=faxo-public&config=eyJ1cmwiOiJodHRwczovL2ZheG8uY29tL21jcC9wdWJsaWMifQ%3D%3D)
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Faxo-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=faxo-public&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Ffaxo.com%2Fmcp%2Fpublic%22%7D)
+
+| Where | How |
+|---|---|
+| **Claude Code** | `claude mcp add --transport http faxo-public https://faxo.com/mcp/public` |
+| **Codex** | `codex mcp add faxo-public --url https://faxo.com/mcp/public` |
+| **Claude** (claude.ai, desktop) | Settings › Connectors › Add custom connector › `https://faxo.com/mcp/public` |
+| **Any MCP client** | `{"mcpServers": {"faxo-public": {"url": "https://faxo.com/mcp/public"}}}` |
 
 | Tool | What it does |
 |---|---|
