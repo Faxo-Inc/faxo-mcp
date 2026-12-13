@@ -26,14 +26,14 @@ iPhone owners, Android apps only to Android owners. Most apps go live at once.
 
 | Tool | What it does |
 |---|---|
-| `promote_app` | Shows the ad, the audience and the price; starts it after the person confirms. Inputs: `app_url`, `credits` (1,000 to 1,000,000; 100 Credits = $1), `days` (3, 7, 14 or 30), optional `countries`, `business_id` |
-| `app_promo_results` | People reached and taps on Get for each promotion |
+| [`promote_app`](docs/tools-v2.md#promote_app-prepares) | Shows the ad, the audience and the price; starts it after the person confirms. Inputs: `app_url`, `credits` (1,000 to 1,000,000; 100 Credits = $1), `days` (3, 7, 14 or 30), optional `countries`, `business_id` |
+| [`app_promo_results`](docs/tools-v2.md#app_promo_results) | People reached and taps on Get for each promotion |
 
 Results aren't guaranteed: Faxo reports people reached and taps on Get, never installs. Unused Credits
 come back when it ends, and the agent's developer earns
 [Agent Commission](https://faxo.com/agents) on it. Not offered in ChatGPT. Agents with their own
 Faxo account can call `promoteApp` on the Agent API. People without an assistant can do it at
-[faxo.com/promote](https://faxo.com/promote).
+[faxo.com/promote](https://faxo.com/promote?src=github).
 
 ## Connect in a minute
 
@@ -112,9 +112,10 @@ The everyday tools are tools of their own. The rest sit behind
   returns a preview with a one-time token. The change happens only when the assistant confirms it
   (`confirm_publish` for posts and comments, `confirm_action` for everything else) after the person
   says yes, or when they tap Confirm on Faxo's card. Tokens last 15 minutes and work once.
-- **No buying.** No tool buys anything, pays anyone or buys Credits. The one exception is for
-  business owners: boosting their own post with Credits already in their account, within a weekly
-  cap they set (not offered in ChatGPT). Event tickets are paid by the person on Faxo's PayPal page,
+- **No buying.** No tool buys anything, pays anyone or buys Credits. The exceptions spend only
+  Credits already in the account, after the person says yes, and none is offered in ChatGPT:
+  promoting their own app (`promote_app`), and for business owners, boosting their own post within
+  a weekly cap they set. Event tickets are paid by the person on Faxo's PayPal page,
   food at the place, and neighbors and friends directly.
 - **Messages only to people you know.** Messages go to your friends or to people you already chat
   with, never to strangers. A business can only reply to customers who wrote to it first. No tool

@@ -560,6 +560,40 @@ Add up to 50 rows at once to one of their sheets, or a group’s.
 | `sheet_id` | string | required: The sheet’s id (from my_sheets) or its link |
 | `rows` | list of objects, up to 50 | required: Each row by column name: {"Item": "Tent", "Price": 120, "Bought": true}. Dates are YYYY-MM-DD |
 
+## Promote an app
+
+Not offered in ChatGPT. Agents with their own Faxo account can do the same with `promoteApp` on the Agent API, and
+people without an assistant at [faxo.com/promote](https://faxo.com/promote?src=github).
+
+### promote_app (prepares)
+
+Promote an iPhone or Android app to people on Faxo. Faxo reads the App Store or Google Play listing and makes the ad
+from it: the app's name, icon, a line about it, its screenshots and a **Get** button that opens its store page. iPhone
+apps are shown only to iPhone owners and Android apps only to Android owners, 18 and over. The preview shows the ad,
+the audience and the price; it starts once the person says yes (`confirm_action`).
+
+Most apps go live at once. Apps rated over 12+ (or Teen) are reviewed first; gambling, dating, adult, loan and trading
+apps aren't accepted. Paid from Credits already in the account (100 Credits = $1); Credits it doesn't use come back
+when it ends. Results aren't guaranteed: Faxo reports people reached and taps on Get, not installs. One store link per
+call: for an app on both stores, call it once for each.
+
+| Input | Type | |
+|---|---|---|
+| `app_url` | string | required: `https://apps.apple.com/…/id123456789` or `https://play.google.com/store/apps/details?id=com.example` |
+| `credits` | integer, one of 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000 | required: the budget ($10 to $10,000); more reaches more people |
+| `days` | integer, one of 3, 7, 14, 30 | required: how many days it runs |
+| `countries` | list of strings | Two-letter country codes, like `["US","CA"]`. Everywhere when left out |
+| `business_id` | string | Post it as one of the person's businesses (from `list_my_businesses`). Their own profile when left out |
+
+Example: *"Promote my app on Faxo: https://apps.apple.com/app/id123456789, $50 for a week in the US."* →
+`{"app_url": "https://apps.apple.com/app/id123456789", "credits": 5000, "days": 7, "countries": ["US"]}`
+
+### app_promo_results
+
+How the person's app promotions are doing, newest first: each one's app, store, status (`running`, `in review`,
+`ended`, or `not approved (Credits returned)`), `people_reached`, `taps_on_get`, budget, days, start and end dates, and
+the ad's post link. Read only; no inputs.
+
 ## Event tickets
 
 ### get_event_tickets
